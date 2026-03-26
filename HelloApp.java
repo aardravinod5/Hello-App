@@ -1,12 +1,16 @@
 public class HelloApp {
     public static void main(String[] args) {
-        String message;
-        if (args.length > 0) {
-            String joinedNames = String.join(",", args);
-            message = "Hello, " + joinedNames + "!";
+        StringBuilder names = new StringBuilder();
+        if(args.length == 0) {
+            names.append("World");
         } else {
-            message =  "Hello, World!";
+            for (String name : args) {
+                if (names.length() > 0) {
+                    names.append(", ");
+                }
+                names.append(name);
+            }
         }
-        System.out.println(message);
+        System.out.println("Hello, " + names + "!");
     }
 }
